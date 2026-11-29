@@ -1,0 +1,105 @@
+{
+  "window": [
+    "2026-06-01",
+    "2026-11-29"
+  ],
+  "topics": {
+    "ai_datacenter": "AI 資料中心信用風險",
+    "ai_financing": "AI 循環融資及表外融資",
+    "private_credit": "私募信貸贖回及流動性風險",
+    "usd_funding": "美元資金流動性壓力",
+    "basis": "美國公債基差交易及避險基金槓桿",
+    "sovereign": "全球主權債務及長天期利率風險",
+    "hedge": "股債避險失效",
+    "yen": "日圓套利交易平倉",
+    "concentration": "科技股集中度及槓桿 ETF",
+    "software": "AI 對傳統軟體企業的信用衝擊"
+  },
+  "documents": [
+    {
+      "source": "BIS",
+      "day": "2026-07-14",
+      "url": "https://www.bis.org/publications/bulletin-128-ai-disruption-private-credit-exposure-software-firms-bdcs",
+      "title": "AI disruption in private credit: exposure to software firms in BDCs",
+      "evidence": [
+        {
+          "topic": "software",
+          "kind": "來源所述事實",
+          "summary": "部分大型 BDC 持有重疊的軟體借款人曝險。研究以 BDC 貸款層級資料觀察產業曝險，不能直接推估整體私募信貸市場。"
+        }
+      ]
+    },
+    {
+      "source": "OFR",
+      "day": "2026-08-19",
+      "url": "https://www.financialresearch.gov/the-ofr-blog/2026/08/19/hedge-funds-cash-treasury-holdings/",
+      "title": "Hedge Funds’ Cash Treasury Holdings Reach $2 Trillion",
+      "evidence": [
+        {
+          "topic": "basis",
+          "kind": "研究員觀點",
+          "summary": "OFR 以 SEC Form PF 與 CFTC 期貨部位估計避險基金現券持有量約 2 兆美元。Form PF 未分別列示現券和衍生品，該估計不能視為已知基差部位。"
+        }
+      ]
+    },
+    {
+      "source": "FSB",
+      "day": "2026-08-31",
+      "url": "https://www.fsb.org/uploads/P310826.pdf",
+      "title": "FSB Chair’s letter to August 2026 G20 FMCBG",
+      "evidence": [
+        {
+          "topic": "ai_financing",
+          "kind": "研究員觀點",
+          "summary": "FSB 指出 AI 企業與超大規模雲端業者交叉投資與高估值、集中度互相作用，可能放大市場修正。表外融資規模仍待驗證。"
+        },
+        {
+          "topic": "sovereign",
+          "kind": "研究員觀點",
+          "summary": "FSB 將較高公債發行量、期限縮短和部分參與者槓桿增加列為主權債市場脆弱性。"
+        }
+      ]
+    },
+    {
+      "source": "IMF",
+      "day": "2026-10-13",
+      "url": "https://www.imf.org/en/publications/gfsr/issues/2026/10/13/global-financial-stability-report-october-2026/",
+      "title": "Global Financial Stability Report: Resilience, Risk, and Transformation",
+      "evidence": [
+        {
+          "topic": "sovereign",
+          "kind": "研究員觀點",
+          "summary": "若通膨回升或財政疑慮升高，主權債殖利率可能急升並傳導到其他市場。"
+        },
+        {
+          "topic": "concentration",
+          "kind": "研究員觀點",
+          "summary": "IMF 指出投資與獲利預期修正可壓低 AI 資產價格，集中曝險與槓桿可能放大跌勢。槓桿 ETF 仍待另外驗證。"
+        }
+      ]
+    },
+    {
+      "source": "Federal Reserve",
+      "day": "2026-11-13",
+      "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf",
+      "title": "Financial Stability Report, November 2026",
+      "evidence": [
+        {
+          "topic": "ai_datacenter",
+          "kind": "來源所述事實",
+          "summary": "Fed 記載大型科技公司發債活躍，複雜融資與或有擔保增加。報告提供產業融資追蹤線索，未確認個別資料中心違約。"
+        },
+        {
+          "topic": "private_credit",
+          "kind": "來源所述事實",
+          "summary": "Fed 觀察部分非上市常續型 BDC 贖回請求近期下降，基金仍限制可贖回額度且淨流量維持負值。"
+        },
+        {
+          "topic": "basis",
+          "kind": "來源所述事實",
+          "summary": "Fed 指出避險基金槓桿升至 2013 年起可比較資料的高點，同期基差交易活動下降。兩項指標須分開追蹤。"
+        }
+      ]
+    }
+  ]
+}

@@ -22,3 +22,5 @@ python -m monitor market --start 2000-01-01 --end 2026-11-29
 python -m monitor publish --allow-series SOFR IORB SOFR-IORB
 python -m http.server 8000 --directory site
 ```
+
+`python -m monitor archive` 可匯入已查核的首批歷史研究及來源證據。

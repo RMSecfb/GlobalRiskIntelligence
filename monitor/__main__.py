@@ -21,7 +21,7 @@ def initialize(database):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["init", "market", "publish"])
+    parser.add_argument("command", choices=["init", "market", "publish", "archive"])
     parser.add_argument("--database", type=Path, default=ROOT / "data/risk.duckdb")
     parser.add_argument("--start", type=date.fromisoformat, default=date(2000, 1, 1))
     parser.add_argument("--end", type=date.fromisoformat, default=date.today())
@@ -32,6 +32,9 @@ def main():
     if args.start > args.end:
         parser.error("--start must be on or before --end")
     with initialize(args.database) as database:
+        if args.command == "archive":
+            from monitor.intelligence import import_archive
+            print(f"Archived {import_archive(database)} source documents")
         if args.command == "publish":
             from monitor.publish import publish
             publish(database, args.target, set(args.allow_series))
