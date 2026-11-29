@@ -1,0 +1,6 @@
+name = "global-risk-intelligence-cron"
+main = "worker.mjs"
+compatibility_date = "2026-11-29"
+
+[triggers]
+crons = ["37 22 * * *"]

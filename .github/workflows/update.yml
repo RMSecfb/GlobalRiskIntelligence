@@ -1,0 +1,60 @@
+name: Update risk monitor
+on:
+  workflow_dispatch:
+    inputs:
+      scheduled_at:
+        description: Cloudflare trigger time in UTC
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: risk-monitor-production
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 43
+    env:
+      TZ: Asia/Taipei
+      APPROVED_SERIES: ${{ vars.APPROVED_SERIES }}
+      CLOUDFLARE_PAGES_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests
+      - run: python -m monitor archive
+      - name: Refresh and verify market data
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2; do
+            if python -m monitor market > market-quality.json; then
+              cat market-quality.json
+              if python -c 'import json; raise SystemExit(json.load(open("market-quality.json"))["status"] != "ok")'; then
+                exit 0
+              fi
+            else
+              cat market-quality.json
+            fi
+            if [[ "$attempt" == 1 ]]; then sleep 30; fi
+          done
+          exit 1
+      - name: Generate approved snapshot
+        shell: bash
+        run: |
+          read -ra approved <<< "$APPROVED_SERIES"
+          python -m monitor publish --allow-series "${approved[@]}"
+      - name: Deploy approved snapshot to Pages
+        if: vars.CLOUDFLARE_PAGES_PROJECT != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          npx --yes wrangler@4 pages deploy site --project-name "$CLOUDFLARE_PAGES_PROJECT" --branch main
