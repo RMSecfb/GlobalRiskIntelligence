@@ -30,3 +30,5 @@ python -m http.server 8000 --directory site
 `python -m monitor feeds --start 2026-06-01 --end 2026-11-29` 讀取 BIS 官方 RSS，回報實際涵蓋日期。這些條目只有來源中繼資料，尚無覆核證據時不列為已確認風險。
 
 本次實測取得 137,653 筆市場觀察值，涵蓋 33 項序列。官方研究人工審閱 5 份、9 則證據，另取得 23 筆 BIS RSS 中繼資料，RSS 實際覆蓋 2026-10-19 至 2026-11-27。
+
+已有授權資料與發布時點時，可用 `python -m monitor import-vintages --csv PATH` 匯入。CSV 欄位為 `id,observed_on,released_at,value,source_url`。指標 ID 必須已登錄，發布時間須含時區且經來源確認。請把 CSV 放在已忽略的本機 `data/`。使用 `python -m monitor replay --as-of 2026-11-18T06:37:00+08:00` 依當時已發布的版本重播。

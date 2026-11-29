@@ -21,7 +21,7 @@ def initialize(database):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["init", "market", "publish", "archive", "feeds", "extract", "november"])
+    parser.add_argument("command", choices=["init", "market", "publish", "archive", "feeds", "extract", "november", "import-vintages", "replay"])
     parser.add_argument("--database", type=Path, default=ROOT / "data/risk.duckdb")
     parser.add_argument("--start", type=date.fromisoformat, default=date(2000, 1, 1))
     parser.add_argument("--end", type=date.fromisoformat, default=date.today())
@@ -30,12 +30,33 @@ def main():
     parser.add_argument("--target", type=Path, default=ROOT / "site/data/snapshot.json")
     parser.add_argument("--article-url")
     parser.add_argument("--excerpt", type=Path)
+    parser.add_argument("--csv", type=Path)
+    parser.add_argument("--as-of")
     args = parser.parse_args()
+    if args.command == "import-vintages" and not args.csv:
+        parser.error("import-vintages requires --csv")
+    if args.command == "replay":
+        from datetime import datetime
+        try:
+            if datetime.fromisoformat(args.as_of or "").tzinfo is None:
+                raise ValueError()
+        except ValueError:
+            parser.error("replay requires --as-of with an ISO 8601 time zone")
     if args.start > args.end:
         parser.error("--start must be on or before --end")
     if args.command == "extract" and not (args.article_url and args.excerpt):
         parser.error("extract requires --article-url and --excerpt")
     with initialize(args.database) as database:
+        if args.command == "import-vintages":
+            from monitor.market import export_parquet
+            from monitor.vintages import import_vintages
+            count = import_vintages(database, args.csv)
+            export_parquet(database, args.database.with_suffix(".parquet"))
+            print(f"Validated {count} source-version rows")
+        if args.command == "replay":
+            from monitor.research import point_in_time
+            result = point_in_time(database, args.as_of)
+            print(result.to_json(orient="records", date_format="iso"))
         if args.command == "extract":
             from monitor.llm import extract
             result = extract(database, args.article_url, args.excerpt.read_text(encoding="utf-8"))
