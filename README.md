@@ -24,3 +24,6 @@ python -m http.server 8000 --directory site
 ```
 
 `python -m monitor archive` 可匯入已查核的首批歷史研究及來源證據。
+
+- `python -m monitor november` 重跑 [2026 年 11 月案例](NOVEMBER_2026.md)。
+- 設定 `OPENAI_API_KEY`、`OPENAI_MODEL` 後，可用 `python -m monitor extract --article-url URL --excerpt TEXT_FILE` 分析經授權的本機摘錄。輸出供人工覆核，僅將建議指標存入待驗證區。
