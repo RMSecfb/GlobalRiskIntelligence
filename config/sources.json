@@ -3,7 +3,11 @@
     "id": "BIS",
     "name": "BIS",
     "url": "https://www.bis.org/",
-    "access": "public"
+    "access": "public",
+    "feeds": [
+      "https://www.bis.org/doclist/bis_fsi_publs.rss",
+      "https://www.bis.org/doclist/all_pressrels.rss"
+    ]
   },
   {
     "id": "IMF",

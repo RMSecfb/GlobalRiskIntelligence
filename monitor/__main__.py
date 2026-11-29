@@ -21,7 +21,7 @@ def initialize(database):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["init", "market", "publish", "archive", "extract", "november"])
+    parser.add_argument("command", choices=["init", "market", "publish", "archive", "feeds", "extract", "november"])
     parser.add_argument("--database", type=Path, default=ROOT / "data/risk.duckdb")
     parser.add_argument("--start", type=date.fromisoformat, default=date(2000, 1, 1))
     parser.add_argument("--end", type=date.fromisoformat, default=date.today())
@@ -43,6 +43,9 @@ def main():
         if args.command == "november":
             from monitor.case_study import november
             print(json.dumps(november(database), ensure_ascii=False))
+        if args.command == "feeds":
+            from monitor.feeds import collect
+            print(json.dumps(collect(database, args.start, args.end), ensure_ascii=False))
         if args.command == "archive":
             from monitor.intelligence import import_archive
             print(f"Archived {import_archive(database)} source documents")

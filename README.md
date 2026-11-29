@@ -27,3 +27,6 @@ python -m http.server 8000 --directory site
 
 - `python -m monitor november` 重跑 [2026 年 11 月案例](NOVEMBER_2026.md)。
 - 設定 `OPENAI_API_KEY`、`OPENAI_MODEL` 後，可用 `python -m monitor extract --article-url URL --excerpt TEXT_FILE` 分析經授權的本機摘錄。輸出供人工覆核，僅將建議指標存入待驗證區。
+`python -m monitor feeds --start 2026-06-01 --end 2026-11-29` 讀取 BIS 官方 RSS，回報實際涵蓋日期。這些條目只有來源中繼資料，尚無覆核證據時不列為已確認風險。
+
+本次實測取得 137,653 筆市場觀察值，涵蓋 33 項序列。官方研究人工審閱 5 份、9 則證據，另取得 23 筆 BIS RSS 中繼資料，RSS 實際覆蓋 2026-10-19 至 2026-11-27。
