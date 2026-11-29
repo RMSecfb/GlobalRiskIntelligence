@@ -21,15 +21,20 @@ def initialize(database):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["init", "market"])
+    parser.add_argument("command", choices=["init", "market", "publish"])
     parser.add_argument("--database", type=Path, default=ROOT / "data/risk.duckdb")
     parser.add_argument("--start", type=date.fromisoformat, default=date(2000, 1, 1))
     parser.add_argument("--end", type=date.fromisoformat, default=date.today())
     parser.add_argument("--only", nargs="+")
+    parser.add_argument("--allow-series", nargs="*", default=[])
+    parser.add_argument("--target", type=Path, default=ROOT / "site/data/snapshot.json")
     args = parser.parse_args()
     if args.start > args.end:
         parser.error("--start must be on or before --end")
     with initialize(args.database) as database:
+        if args.command == "publish":
+            from monitor.publish import publish
+            publish(database, args.target, set(args.allow_series))
         if args.command == "market":
             from monitor.market import export_parquet, update
             status, quality = update(database, args.start, args.end, args.only)
