@@ -1,4 +1,6 @@
 import argparse
+import json
+from datetime import date
 from pathlib import Path
 
 import duckdb
@@ -19,11 +21,24 @@ def initialize(database):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["init"])
+    parser.add_argument("command", choices=["init", "market"])
     parser.add_argument("--database", type=Path, default=ROOT / "data/risk.duckdb")
+    parser.add_argument("--start", type=date.fromisoformat, default=date(2000, 1, 1))
+    parser.add_argument("--end", type=date.fromisoformat, default=date.today())
+    parser.add_argument("--only", nargs="+")
     args = parser.parse_args()
-    initialize(args.database).close()
+    if args.start > args.end:
+        parser.error("--start must be on or before --end")
+    with initialize(args.database) as database:
+        if args.command == "market":
+            from monitor.market import export_parquet, update
+            status, quality = update(database, args.start, args.end, args.only)
+            export_parquet(database, args.database.with_suffix(".parquet"))
+            print(json.dumps({"status": status, "quality": quality}, ensure_ascii=False))
+            if status == "failed":
+                return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

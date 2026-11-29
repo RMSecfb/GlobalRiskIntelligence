@@ -9,3 +9,9 @@ python -m unittest discover -s tests
 ```
 
 [架構](ARCHITECTURE.md) · [路線圖](ROADMAP.md) · [版本紀錄](CHANGELOG.md) · [部署](DEPLOYMENT.md)
+
+```sh
+python -m monitor market --start 2000-01-01 --end 2026-11-29
+```
+
+市場回溯保存至本機 `data/risk.duckdb` 和 `data/risk.parquet`。FRED 系列有各自起訖；第三方授權及尚未接通的指標列在設定檔。此處下載的是現行版本。
