@@ -170,7 +170,6 @@ conda-meta/
 .ropeproject
 
 # mkdocs/Zensical documentation
-/site
 
 # mypy
 .mypy_cache/
@@ -221,3 +220,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local monitor state
+/data/
+/site/data/

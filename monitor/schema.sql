@@ -1,0 +1,17 @@
+CREATE TABLE IF NOT EXISTS risk_sources (id VARCHAR PRIMARY KEY, name VARCHAR, url VARCHAR, access VARCHAR);
+CREATE TABLE IF NOT EXISTS risk_articles (url VARCHAR PRIMARY KEY, source_id VARCHAR, title VARCHAR, published_at TIMESTAMPTZ, fetched_at TIMESTAMPTZ, version VARCHAR);
+CREATE TABLE IF NOT EXISTS risk_topics (id VARCHAR PRIMARY KEY, name VARCHAR, status VARCHAR);
+CREATE TABLE IF NOT EXISTS risk_evidence (id VARCHAR PRIMARY KEY, topic_id VARCHAR, article_url VARCHAR, kind VARCHAR, evidence VARCHAR, recorded_at TIMESTAMPTZ);
+CREATE TABLE IF NOT EXISTS risk_topic_history (topic_id VARCHAR, recorded_at TIMESTAMPTZ, status VARCHAR, rationale VARCHAR, PRIMARY KEY(topic_id, recorded_at));
+CREATE TABLE IF NOT EXISTS indicator_master (id VARCHAR PRIMARY KEY, name VARCHAR, unit VARCHAR, kind VARCHAR, access VARCHAR, source_url VARCHAR);
+CREATE TABLE IF NOT EXISTS indicator_history (id VARCHAR, observed_on DATE, released_at TIMESTAMPTZ, fetched_at TIMESTAMPTZ, version VARCHAR, value DOUBLE, source_url VARCHAR, PRIMARY KEY(id, observed_on, version));
+CREATE TABLE IF NOT EXISTS indicator_signals (id VARCHAR, observed_on DATE, computed_at TIMESTAMPTZ, zscore DOUBLE, percentile DOUBLE, PRIMARY KEY(id, observed_on, computed_at));
+CREATE TABLE IF NOT EXISTS indicator_candidates (id VARCHAR PRIMARY KEY, topic_id VARCHAR, article_url VARCHAR, description VARCHAR, status VARCHAR);
+CREATE TABLE IF NOT EXISTS risk_indicator_mapping (topic_id VARCHAR, indicator_id VARCHAR, PRIMARY KEY(topic_id, indicator_id));
+CREATE TABLE IF NOT EXISTS market_events (id VARCHAR PRIMARY KEY, title VARCHAR, starts_on DATE, ends_on DATE, source_url VARCHAR);
+CREATE TABLE IF NOT EXISTS chart_templates (id VARCHAR PRIMARY KEY, name VARCHAR, settings JSON);
+CREATE TABLE IF NOT EXISTS backtest_results (id VARCHAR PRIMARY KEY, computed_at TIMESTAMPTZ, parameters JSON, results JSON);
+CREATE TABLE IF NOT EXISTS daily_brief (id VARCHAR PRIMARY KEY, computed_at TIMESTAMPTZ, content JSON);
+CREATE TABLE IF NOT EXISTS data_quality_log (run_id VARCHAR, indicator_id VARCHAR, status VARCHAR, detail VARCHAR, PRIMARY KEY(run_id, indicator_id));
+CREATE TABLE IF NOT EXISTS update_log (id VARCHAR PRIMARY KEY, started_at TIMESTAMPTZ, finished_at TIMESTAMPTZ, status VARCHAR);
+CREATE TABLE IF NOT EXISTS llm_analysis_log (id VARCHAR PRIMARY KEY, article_url VARCHAR, model VARCHAR, prompt_version VARCHAR, analyzed_at TIMESTAMPTZ, status VARCHAR);

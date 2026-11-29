@@ -1,0 +1,404 @@
+[
+  {
+    "id": "SOFR",
+    "code": "SOFR",
+    "category": "資金流動性",
+    "unit": "%",
+    "kind": "level",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/SOFR"
+  },
+  {
+    "id": "IORB",
+    "code": "IORB",
+    "category": "資金流動性",
+    "unit": "%",
+    "kind": "level",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/IORB"
+  },
+  {
+    "id": "EFFR",
+    "code": "EFFR",
+    "category": "資金流動性",
+    "unit": "%",
+    "kind": "level",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/EFFR"
+  },
+  {
+    "id": "RESERVES",
+    "code": "WRESBAL",
+    "category": "資金流動性",
+    "unit": "百萬美元",
+    "kind": "level",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/WRESBAL"
+  },
+  {
+    "id": "ONRRP",
+    "code": "RRPONTSYD",
+    "category": "資金流動性",
+    "unit": "十億美元",
+    "kind": "level",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/RRPONTSYD"
+  },
+  {
+    "id": "TGA",
+    "code": "WTREGEN",
+    "category": "資金流動性",
+    "unit": "百萬美元",
+    "kind": "level",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/WTREGEN"
+  },
+  {
+    "id": "UST2Y",
+    "code": "DGS2",
+    "category": "利率",
+    "unit": "%",
+    "kind": "level",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/DGS2"
+  },
+  {
+    "id": "UST5Y",
+    "code": "DGS5",
+    "category": "利率",
+    "unit": "%",
+    "kind": "level",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/DGS5"
+  },
+  {
+    "id": "UST10Y",
+    "code": "DGS10",
+    "category": "利率",
+    "unit": "%",
+    "kind": "level",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+    "id": "UST30Y",
+    "code": "DGS30",
+    "category": "利率",
+    "unit": "%",
+    "kind": "level",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/DGS30"
+  },
+  {
+    "id": "10Y2Y",
+    "code": "T10Y2Y",
+    "category": "利率",
+    "unit": "%",
+    "kind": "level",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/T10Y2Y"
+  },
+  {
+    "id": "10Y3M",
+    "code": "T10Y3M",
+    "category": "利率",
+    "unit": "%",
+    "kind": "level",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/T10Y3M"
+  },
+  {
+    "id": "REAL10Y",
+    "code": "DFII10",
+    "category": "利率",
+    "unit": "%",
+    "kind": "level",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/DFII10"
+  },
+  {
+    "id": "BE10Y",
+    "code": "T10YIE",
+    "category": "利率",
+    "unit": "%",
+    "kind": "level",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/T10YIE"
+  },
+  {
+    "id": "SPX",
+    "code": "SP500",
+    "category": "股市",
+    "unit": "點",
+    "kind": "price",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/SP500"
+  },
+  {
+    "id": "VIX",
+    "code": "VIXCLS",
+    "category": "波動率",
+    "unit": "點",
+    "kind": "level",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/VIXCLS"
+  },
+  {
+    "id": "VXN",
+    "code": "VXNCLS",
+    "category": "波動率",
+    "unit": "點",
+    "kind": "level",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/VXNCLS"
+  },
+  {
+    "id": "USDJPY",
+    "code": "DEXJPUS",
+    "category": "外匯",
+    "unit": "JPY/USD",
+    "kind": "price",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/DEXJPUS"
+  },
+  {
+    "id": "EURUSD",
+    "code": "DEXUSEU",
+    "category": "外匯",
+    "unit": "USD/EUR",
+    "kind": "price",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/DEXUSEU"
+  },
+  {
+    "id": "NFCI",
+    "code": "NFCI",
+    "category": "系統性",
+    "unit": "指數",
+    "kind": "level",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/NFCI"
+  },
+  {
+    "id": "ANFCI",
+    "code": "ANFCI",
+    "category": "系統性",
+    "unit": "指數",
+    "kind": "level",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/ANFCI"
+  },
+  {
+    "id": "STLFSI4",
+    "code": "STLFSI4",
+    "category": "系統性",
+    "unit": "指數",
+    "kind": "level",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/STLFSI4"
+  },
+  {
+    "id": "WTI",
+    "code": "DCOILWTICO",
+    "category": "商品",
+    "unit": "USD/桶",
+    "kind": "price",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+  },
+  {
+    "id": "USDTWD",
+    "code": "DEXTAUS",
+    "category": "外匯",
+    "unit": "TWD/USD",
+    "kind": "price",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/DEXTAUS"
+  },
+  {
+    "id": "IG OAS",
+    "code": "BAMLC0A0CM",
+    "category": "信用",
+    "unit": "%",
+    "access": "licence_review",
+    "kind": "level",
+    "source_url": "https://fred.stlouisfed.org/series/BAMLC0A0CM"
+  },
+  {
+    "id": "HY OAS",
+    "code": "BAMLH0A0HYM2",
+    "category": "信用",
+    "unit": "%",
+    "access": "licence_review",
+    "kind": "level",
+    "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
+  },
+  {
+    "id": "CCC OAS",
+    "code": "BAMLH0A3HYC",
+    "category": "信用",
+    "unit": "%",
+    "access": "licence_review",
+    "kind": "level",
+    "source_url": "https://fred.stlouisfed.org/series/BAMLH0A3HYC"
+  },
+  {
+    "id": "BB OAS",
+    "code": "BAMLH0A1HYBB",
+    "category": "信用",
+    "unit": "%",
+    "access": "licence_review",
+    "kind": "level",
+    "source_url": "https://fred.stlouisfed.org/series/BAMLH0A1HYBB"
+  },
+  {
+    "id": "SPY",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "QQQ",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "SOX",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "TLT",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "IEF",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "SRF",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "MOVE",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "DXY",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "CDX_IG",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "CDX_HY",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "iTraxx",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "CDS",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "CP_Spread",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "ABCP",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "Cross_Currency_Basis",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "Repo_Fails",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "VVIX",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "SKEW",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "SMH",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "HYG",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "LQD",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "JNK",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "Treasury_Basis",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "OFR_FSI",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "SLOOS",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "CFTC",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "FINRA_Margin_Debt",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "BDC_Price_NAV",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "ECB_CISS",
+    "access": "pending",
+    "kind": "level"
+  },
+  {
+    "id": "Term_Premium",
+    "access": "pending",
+    "kind": "level"
+  }
+]

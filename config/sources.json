@@ -1,0 +1,80 @@
+[
+  {
+    "id": "BIS",
+    "name": "BIS",
+    "url": "https://www.bis.org/",
+    "access": "public"
+  },
+  {
+    "id": "IMF",
+    "name": "IMF",
+    "url": "https://www.imf.org/",
+    "access": "public"
+  },
+  {
+    "id": "FSB",
+    "name": "FSB",
+    "url": "https://www.fsb.org/",
+    "access": "public"
+  },
+  {
+    "id": "Federal Reserve",
+    "name": "Federal Reserve",
+    "url": "https://www.federalreserve.gov/",
+    "access": "public"
+  },
+  {
+    "id": "New York Fed",
+    "name": "New York Fed",
+    "url": "https://www.newyorkfed.org/",
+    "access": "public"
+  },
+  {
+    "id": "OFR",
+    "name": "OFR",
+    "url": "https://www.financialresearch.gov/",
+    "access": "public"
+  },
+  {
+    "id": "ECB",
+    "name": "ECB",
+    "url": "https://www.ecb.europa.eu/",
+    "access": "public"
+  },
+  {
+    "id": "BOE",
+    "name": "BOE",
+    "url": "https://www.bankofengland.co.uk/",
+    "access": "public"
+  },
+  {
+    "id": "BOJ",
+    "name": "BOJ",
+    "url": "https://www.boj.or.jp/en/",
+    "access": "public"
+  },
+  {
+    "id": "RBA",
+    "name": "RBA",
+    "url": "https://www.rba.gov.au/",
+    "access": "public"
+  },
+  {
+    "id": "HKMA",
+    "name": "HKMA",
+    "url": "https://www.hkma.gov.hk/",
+    "access": "public"
+  },
+  {
+    "id": "CBC",
+    "name": "CBC",
+    "url": "https://www.cbc.gov.tw/",
+    "access": "public"
+  },
+  {
+    "id": "FSC",
+    "name": "FSC",
+    "url": "https://www.fsc.gov.tw/",
+    "access": "public"
+  }
+]
