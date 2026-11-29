@@ -254,27 +254,27 @@
   {
     "id": "SPY",
     "access": "pending",
-    "kind": "level"
+    "kind": "price"
   },
   {
     "id": "QQQ",
     "access": "pending",
-    "kind": "level"
+    "kind": "price"
   },
   {
     "id": "SOX",
     "access": "pending",
-    "kind": "level"
+    "kind": "price"
   },
   {
     "id": "TLT",
     "access": "pending",
-    "kind": "level"
+    "kind": "price"
   },
   {
     "id": "IEF",
     "access": "pending",
-    "kind": "level"
+    "kind": "price"
   },
   {
     "id": "SRF",
@@ -289,7 +289,7 @@
   {
     "id": "DXY",
     "access": "pending",
-    "kind": "level"
+    "kind": "price"
   },
   {
     "id": "CDX_IG",
@@ -344,22 +344,22 @@
   {
     "id": "SMH",
     "access": "pending",
-    "kind": "level"
+    "kind": "price"
   },
   {
     "id": "HYG",
     "access": "pending",
-    "kind": "level"
+    "kind": "price"
   },
   {
     "id": "LQD",
     "access": "pending",
-    "kind": "level"
+    "kind": "price"
   },
   {
     "id": "JNK",
     "access": "pending",
-    "kind": "level"
+    "kind": "price"
   },
   {
     "id": "Treasury_Basis",
@@ -400,5 +400,242 @@
     "id": "Term_Premium",
     "access": "pending",
     "kind": "level"
+  },
+  {
+    "id": "SOFR1",
+    "code": "SOFR1",
+    "category": "資金流動性",
+    "unit": "%",
+    "kind": "level",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/SOFR1"
+  },
+  {
+    "id": "SOFR25",
+    "code": "SOFR25",
+    "category": "資金流動性",
+    "unit": "%",
+    "kind": "level",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/SOFR25"
+  },
+  {
+    "id": "SOFR75",
+    "code": "SOFR75",
+    "category": "資金流動性",
+    "unit": "%",
+    "kind": "level",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/SOFR75"
+  },
+  {
+    "id": "SOFR99",
+    "code": "SOFR99",
+    "category": "資金流動性",
+    "unit": "%",
+    "kind": "level",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/SOFR99"
+  },
+  {
+    "id": "SOFRVOL",
+    "code": "SOFRVOL",
+    "category": "資金流動性",
+    "unit": "十億美元",
+    "kind": "level",
+    "access": "fred",
+    "source_url": "https://fred.stlouisfed.org/series/SOFRVOL"
+  },
+  {
+    "id": "CCC-BB",
+    "category": "信用",
+    "kind": "level",
+    "access": "pending"
+  },
+  {
+    "id": "HY-IG",
+    "category": "信用",
+    "kind": "level",
+    "access": "pending"
+  },
+  {
+    "id": "HYG/LQD",
+    "category": "信用",
+    "kind": "level",
+    "access": "pending"
+  },
+  {
+    "id": "Auction_Tail",
+    "category": "利率",
+    "kind": "level",
+    "access": "pending"
+  },
+  {
+    "id": "JGB10Y",
+    "category": "利率",
+    "kind": "level",
+    "access": "pending"
+  },
+  {
+    "id": "JGB30Y",
+    "category": "利率",
+    "kind": "level",
+    "access": "pending"
+  },
+  {
+    "id": "Bund10Y",
+    "category": "利率",
+    "kind": "level",
+    "access": "pending"
+  },
+  {
+    "id": "Gilt10Y",
+    "category": "利率",
+    "kind": "level",
+    "access": "pending"
+  },
+  {
+    "id": "OAT-Bund",
+    "category": "利率",
+    "kind": "level",
+    "access": "pending"
+  },
+  {
+    "id": "BTP-Bund",
+    "category": "利率",
+    "kind": "level",
+    "access": "pending"
+  },
+  {
+    "id": "VIX9D/VIX",
+    "category": "波動率",
+    "kind": "level",
+    "access": "pending"
+  },
+  {
+    "id": "VIX/VIX3M",
+    "category": "波動率",
+    "kind": "level",
+    "access": "pending"
+  },
+  {
+    "id": "VIX_Futures_Curve",
+    "category": "波動率",
+    "kind": "level",
+    "access": "pending"
+  },
+  {
+    "id": "RSP/SPY",
+    "category": "波動率",
+    "kind": "level",
+    "access": "pending"
+  },
+  {
+    "id": "SOX/SPX",
+    "category": "波動率",
+    "kind": "level",
+    "access": "pending"
+  },
+  {
+    "id": "KRE/SPY",
+    "category": "波動率",
+    "kind": "level",
+    "access": "pending"
+  },
+  {
+    "id": "Put_Call_Ratio",
+    "category": "波動率",
+    "kind": "level",
+    "access": "pending"
+  },
+  {
+    "id": "Russell_2000",
+    "category": "跨資產",
+    "kind": "price",
+    "access": "pending"
+  },
+  {
+    "id": "Europe_Equity",
+    "category": "跨資產",
+    "kind": "price",
+    "access": "pending"
+  },
+  {
+    "id": "TWII",
+    "category": "跨資產",
+    "kind": "price",
+    "access": "pending"
+  },
+  {
+    "id": "Japan_Equity",
+    "category": "跨資產",
+    "kind": "price",
+    "access": "pending"
+  },
+  {
+    "id": "HK_Equity",
+    "category": "跨資產",
+    "kind": "price",
+    "access": "pending"
+  },
+  {
+    "id": "Korea_Equity",
+    "category": "跨資產",
+    "kind": "price",
+    "access": "pending"
+  },
+  {
+    "id": "SHY",
+    "category": "跨資產",
+    "kind": "price",
+    "access": "pending"
+  },
+  {
+    "id": "USDCNH",
+    "category": "跨資產",
+    "kind": "price",
+    "access": "pending"
+  },
+  {
+    "id": "Gold",
+    "category": "跨資產",
+    "kind": "price",
+    "access": "pending"
+  },
+  {
+    "id": "Silver",
+    "category": "跨資產",
+    "kind": "price",
+    "access": "pending"
+  },
+  {
+    "id": "Copper",
+    "category": "跨資產",
+    "kind": "price",
+    "access": "pending"
+  },
+  {
+    "id": "BTC",
+    "category": "跨資產",
+    "kind": "price",
+    "access": "pending"
+  },
+  {
+    "id": "ETH",
+    "category": "跨資產",
+    "kind": "price",
+    "access": "pending"
+  },
+  {
+    "id": "Hedge_Fund_Leverage",
+    "category": "系統性",
+    "kind": "level",
+    "access": "pending"
+  },
+  {
+    "id": "Leveraged_ETF_AUM",
+    "category": "系統性",
+    "kind": "level",
+    "access": "pending"
   }
 ]

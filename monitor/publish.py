@@ -1,7 +1,7 @@
 """Publish metadata and explicitly approved market series."""
 import json
 import os
-from pathlib import Path
+from monitor.brief import unusual
 
 
 def publish(database, target, allowed):
@@ -23,12 +23,20 @@ def publish(database, target, allowed):
     evidence = database.execute("""
         SELECT topic_id, kind, evidence, article_url, title, published_at
         FROM risk_evidence JOIN risk_articles ON risk_evidence.article_url = risk_articles.url
+        WHERE risk_articles.published_at <= current_timestamp
         ORDER BY published_at DESC
     """).fetchall()
+    quality = database.execute("""
+        SELECT indicator_id, data_quality_log.status, detail
+        FROM data_quality_log JOIN update_log ON run_id = update_log.id
+        QUALIFY row_number() OVER (PARTITION BY indicator_id ORDER BY started_at DESC) = 1
+    """).fetchall()
+    statuses = {key: (status, detail) for key, status, detail in quality}
     payload = {
+        "signals": unusual(series),
         "last_success": success, "update": run, "series": series, "topics": topics, "evidence": evidence,
         "indicators": [dict(id=key, unit=unit, kind=kind, access=access, source=url, latest=newest.get(key),
-                            published=key in series) for key, unit, kind, access, url in indicators],
+                            published=key in series, quality=statuses.get(key, ("未評估", None))[0]) for key, unit, kind, access, url in indicators],
     }
     target.parent.mkdir(parents=True, exist_ok=True)
     temporary = target.with_suffix(".tmp")

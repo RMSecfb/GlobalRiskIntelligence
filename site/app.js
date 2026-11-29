@@ -76,6 +76,7 @@ function explorer() {
   const mode = input(controls,"轉換","select",["原始數值","Base 100","累積報酬率","Z-score","歷史百分位","基點變動"]);
   const ma = input(controls,"移動平均","select",["0","5","20","60","120"]);
   const axis = input(controls,"右側 Y 軸指標","select",["",...Object.keys(data.series)]);
+  const events = input(controls,"官方研究發布日","input"); events.type="checkbox";
   const reverse = input(controls,"反向右軸","input"); reverse.type="checkbox";
   const message = node("p");
   const chart = node("div"); chart.id="chart";
@@ -100,7 +101,18 @@ function explorer() {
     });
     message.textContent = skipped.length ? "不適用或區間無資料："+skipped.join("、") :
       traces.length ? "如指標單位不同，可將其中一項移到右側 Y 軸。" : "請選擇已發布的市場指標。";
-    window.Plotly.react(chart,traces,{hovermode:"x unified",margin:{t:30,b:55,l:70,r:70},
+    const eventDates = new Map();
+    if (events.checked && traces.length) {
+      const range = traces.flatMap(trace=>[trace.x.at(0),trace.x.at(-1)]).sort();
+      for (const [, , , , title, published] of data.evidence) {
+        const day = published.slice(0,10);
+        if (day >= range[0] && day <= range.at(-1)) eventDates.set(day,title);
+      }
+    }
+    const shapes = Array.from(eventDates.keys(), x=>({type:"line",xref:"x",yref:"paper",x0:x,x1:x,
+      y0:0,y1:1,line:{color:"#48717d",dash:"dot",width:1}}));
+    if (eventDates.size) message.textContent += " "+Array.from(eventDates,([day,title])=>day+" "+title).join("；");
+    window.Plotly.react(chart,traces,{shapes,hovermode:"x unified",margin:{t:30,b:55,l:70,r:70},
       legend:{orientation:"h"}, xaxis:{type:"date",showspikes:true,spikemode:"across"},
       yaxis2:{overlaying:"y",side:"right",autorange:reverse.checked?"reversed":true}}, {responsive:true});
   }
@@ -110,7 +122,7 @@ function explorer() {
     for (const option of selected.options) option.selected = targets.includes(option.value);
     if (saved) {
       start.value=saved.start; end.value=saved.end; mode.value=saved.mode;
-      ma.value=saved.ma; axis.value=saved.axis; reverse.checked=saved.reverse;
+      ma.value=saved.ma; axis.value=saved.axis; reverse.checked=saved.reverse; events.checked=Boolean(saved.events);
     }
     render();
     const missing = targets.filter(id=>!data.series[id]);
@@ -123,7 +135,7 @@ function explorer() {
     if (!name.value.trim()) return;
     if (!Object.hasOwn(settings,key)) node("option",key,preset).value=key;
     settings[key]={keys:[...selected.selectedOptions].map(option=>option.value),start:start.value,end:end.value,
-      mode:mode.value,ma:ma.value,axis:axis.value,reverse:reverse.checked};
+      mode:mode.value,ma:ma.value,axis:axis.value,reverse:reverse.checked,events:events.checked};
     localStorage.setItem("gri-templates",JSON.stringify(settings));
     preset.value=key;
     message.textContent="已儲存 "+key;
@@ -151,10 +163,14 @@ function renderPage() {
     node("p","最後完整成功更新（台北時間）："+last);
     node("p","最近更新狀態："+(data.update?.[1] || "尚無資料"));
     node("p","已發布時間序列："+Object.keys(data.series).length+" 項");
+    node("h3","異常市場指標");
+    node("p","以個別指標先前最多 252 筆觀察值比較。樣本至少 60 筆，且同時達到 |Z| ≥ 2 與百分位尾端 5%。");
+    table(data.signals || [],[["指標","indicator"],["觀察日期","observed"],["Z-score","zscore"],
+      ["歷史百分位 (%)","percentile"],["基準樣本","sample"]]);
   }
   if (["data","indicators"].includes(key)) {
     table(data.indicators.map(r=>({...r,published:r.published?"已發布":r.latest?"僅本機":"未取得"})),
-      [["指標","id"],["單位","unit"],["來源方式","access"],["最新日期","latest"],["狀態","published"],["來源","source"]]);
+      [["指標","id"],["單位","unit"],["來源方式","access"],["最新日期","latest"],["狀態","published"],["資料品質","quality"],["來源","source"]]);
   }
   if (key==="topics") table(data.topics.map(([id,name,status])=>({id,name,status})),[["主題","name"],["狀態","status"]]);
   if (key==="intelligence") {
